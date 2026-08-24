@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyrag"
+version = "0.1.0"
+description = "Local RAG with directory-watched ingestion and a swappable vector store"
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12",
+    "python-dotenv>=1.0",
+    "openai>=1.50",
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3.6",
+    "watchdog>=4.0",
+    "weaviate-client>=4.9",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "python-multipart>=0.0.9",
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+pyrag = "pyrag.cli:app"
+
+[tool.hatch.build.target.wheel]
+packages = ["src/pyrag"]
