@@ -5,13 +5,12 @@ from pathlib import Path
 from urllib.parse import quote
 
 from .embeddings import Embedder
-from .stores.base import SearchHit, VectorStore
 from .llm import ChatClient, Message
 from .stores.base import SearchHit, VectorStore
 
 
 DEFAULT_SYSTEM_PROMPT = (
-    "Please answer only in English"
+    "Please answer only in English. "
     "You are a helpful assistant answering questions about mythological creatures, "
     "folklore, mythology and related topics. You have documents available to you to use to "
     "answer questions. Use the context provided and your general knowledge from outside "
@@ -70,7 +69,7 @@ class RetrievedContext:
 def retrieve(
         store: VectorStore, embedder: Embedder, question: str, k: int
 ) -> RetrievedContext:
-    [vec] = embedder.embed(question)
+    [vec] = embedder.embed([question])
     return RetrievedContext(hits=store.search(question, vec, k))
 
 

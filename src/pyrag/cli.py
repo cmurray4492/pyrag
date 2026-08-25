@@ -34,7 +34,8 @@ def _build_ingestor() -> Ingestor:
     cfg.ensure_dirs()
     store = make_store(cfg)
     embedder = Embedder.from_config(cfg)
-    return Ingestor(cfg, store, embedder)
+    chat = ChatClient.from_config(cfg)
+    return Ingestor(cfg, store, embedder, chat=chat)
 
 
 def _print_sources(hits: list) -> None:
@@ -94,7 +95,7 @@ def scan_cmd() -> None:
     ingestor = _build_ingestor()
     try:
         docs = ingestor.config.documents_dir
-        for path in sorted(docs.interdir()):
+        for path in sorted(docs.iterdir()):
             if path.is_file():
                 ingestor.ingest_file(path)
     finally:

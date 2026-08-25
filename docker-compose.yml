@@ -4,6 +4,8 @@ services:
     container_name: pyrag-postgres
     restart: unless-stopped
     environment:
+      # Defaults below are for local dev only. Set real values in .env
+      # (never commit .env) before using this outside a local machine.
       POSTGRES_USER: ${POSTGRES_USER:-pyrag}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pyrag}
       POSTGRES_DB: ${POSTGRES_DB:-pyrag}
